@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # Open a PR when a new Caddy image is released; merging it rebuilds the image
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: daily
+    # Skip Dependabot's default 3-day cooldown for the official Caddy image
+    cooldown:
+      exclude: ['caddy']
+    groups:
+      caddy:
+        patterns: ['caddy']
+  # Keep the GitHub Actions in the workflows on their latest versions
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
